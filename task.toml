@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an access log and generate a JSON summary report."
+
+[metadata]
+category = "data_processing"
+subcategory = "log_parsing"
+task_objective = ["extract_metrics"]
+artifact_type = ["json"]
+expert_time_estimate_hours = 0.3
+model_tested = "gpt-5"
+agent_tested = "terminus-2"
+difficulty_explanation = "Requires aligning instructions, tests, and environment while fixing multiple structural issues."
+solution_explanation = "Parse the log file, count requests, unique IPs, and determine the most frequent path."
+verification_explanation = "Tests recompute metrics from the log and compare against the generated report."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []
