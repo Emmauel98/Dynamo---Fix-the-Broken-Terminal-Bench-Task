@@ -9,4 +9,4 @@ The report must be valid JSON and contain exactly the following fields:
 Additional requirements:
 - Ignore empty lines.
 - You may assume the log contains at least one valid request.
-- The output must be written exactly to /app/report.json.x
+- The output must be written exactly to /app/report.json

@@ -19,7 +19,7 @@ def load_report():
     return json.loads(path.read_text())
 
 def test_total_requests():
-    """Check success criterion 3: total_requests is correct"""
+    """Check success criterion 1: total_requests is correct"""
     report = load_report()
 
     total = 0
@@ -32,7 +32,7 @@ def test_total_requests():
 
 
 def test_unique_ips():
-    """Check success criterion 4: unique_ips is correct"""
+    """Check success criterion 2: unique_ips is correct"""
     report = load_report()
 
     ips = set()
@@ -45,7 +45,7 @@ def test_unique_ips():
 
 
 def test_top_path():
-    """Check success criterion 5: top_path is correct"""
+    """Check success criterion 3: top_path is correct"""
     import re
     from collections import Counter
 
