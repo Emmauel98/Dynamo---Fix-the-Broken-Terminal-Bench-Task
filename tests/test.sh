@@ -1,24 +1,16 @@
-# #!/bin/bash
-
-# # pytest is baked into the environment image (environment/Dockerfile).
-# pytest /tests/test_outputs.py -rA
-
-# if [ $? -eq 0 ]; then
-#   echo 1 > /app/reward.txt
-# else
-#   echo 0 > /app/reward.txt
-# fi
-
-
 #!/bin/bash
-set -euo pipefail
 
+# pytest and pytest-json-ctrf are baked into environment/Dockerfile —
+# nothing is installed here at verify time.
 mkdir -p /logs/verifier
 
-pytest /tests/test_outputs.py --json-report --json-report-file=/logs/verifier/ctrf.json -rA
+pytest /tests/test_outputs.py --ctrf /logs/verifier/ctrf.json -rA
+STATUS=$?
 
-if [ $? -eq 0 ]; then
+if [ $STATUS -eq 0 ]; then
   echo 1 > /logs/verifier/reward.txt
 else
   echo 0 > /logs/verifier/reward.txt
 fi
+
+exit 0
